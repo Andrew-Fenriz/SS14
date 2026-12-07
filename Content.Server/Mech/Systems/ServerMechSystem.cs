@@ -1,8 +1,12 @@
 using System.Linq;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Systems;
+using Content.Server.Destructible;
 using Content.Server.Mech.Components;
 using Content.Shared.Atmos;
+using Content.Shared.Damage.Components;
+using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
 using Content.Shared.Mech;
 using Content.Shared.Mech.Components;
 using Content.Shared.Mech.Systems;
@@ -18,6 +22,8 @@ public sealed partial class ServerMechSystem : MechSystem
     [Dependency] private AtmosphereSystem _atmosphere = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private SharedBatterySystem _battery = default!;
+    [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private DestructibleSystem _destructible = default!;
 
     [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, MechComponent component, MapInitEvent args)
@@ -68,10 +74,23 @@ public sealed partial class ServerMechSystem : MechSystem
         }
 
         var (batteryCharge, batteryMaxCharge) = _battery.GetCharge(uid);
+        var healthFraction = 1f;
+        if (TryComp<DamageableComponent>(uid, out var damageable) &&
+            _destructible.TryGetDestroyedAt(uid, out var breakThreshold) &&
+            breakThreshold is { } threshold &&
+            threshold > FixedPoint2.Zero)
+        {
+            healthFraction = Math.Clamp(
+                1f - (_damageable.GetTotalDamage((uid, damageable)) / threshold).Float(),
+                0f,
+                1f);
+        }
+
         var state = new MechBoundUiState
         {
             EquipmentStates = ev.States,
-            Battery = new MechBatteryUiState(batteryCharge, batteryMaxCharge)
+            Battery = new MechBatteryUiState(batteryCharge, batteryMaxCharge),
+            HealthFraction = healthFraction
         };
 
         _ui.SetUiState(uid, MechUiKey.Key, state);
