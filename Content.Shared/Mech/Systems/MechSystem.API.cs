@@ -10,25 +10,39 @@ namespace Content.Shared.Mech.Systems;
 public abstract partial class MechSystem
 {
     /// <summary>
-    /// Destroys the mech, removing the user and ejecting anything contained.
+    /// Breaks the mech, removing the user and ejecting its equipment.
     /// </summary>
     /// <param name="uid">The mech itself.</param>
     /// <param name="component"></param>
     [PublicAPI]
     public virtual void BreakMech(EntityUid uid, MechComponent? component = null)
     {
-        if (!Resolve(uid, ref component))
+        if (!Resolve(uid, ref component) || component.State == MechState.Broken)
             return;
 
+        EjectMechContents(uid, component);
+        SetMechState(uid, component, MechState.Broken);
+    }
+
+    private void EjectMechContents(EntityUid uid, MechComponent component)
+    {
         Vehicle.TryExit(uid);
         var equipment = new List<EntityUid>(component.EquipmentContainer.ContainedEntities);
         foreach (var ent in equipment)
         {
             RemoveEquipment(uid, ent, component, forced: true);
         }
+    }
 
-        component.State = MechState.Broken;
+    private void SetMechState(EntityUid uid, MechComponent component, MechState state)
+    {
+        if (component.State == state)
+            return;
+
+        component.State = state;
+        Dirty(uid, component);
         UpdateAppearance(uid, component);
+        Vehicle.RefreshCanRun(uid);
     }
 
     /// <summary>
@@ -205,16 +219,6 @@ public abstract partial class MechSystem
             return;
 
         component.Integrity = FixedPoint2.Clamp(value, 0, component.MaxIntegrity);
-
-        if (component.Integrity <= 0)
-        {
-            BreakMech(uid, component);
-        }
-        else if (component.State == MechState.Broken)
-        {
-            component.State = MechState.Operational;
-            UpdateAppearance(uid, component);
-        }
 
         Dirty(uid, component);
         UpdateUserInterface(uid, component);
