@@ -1,4 +1,3 @@
-using Content.Shared.FixedPoint;
 using Content.Shared.Mech.Systems;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
@@ -14,18 +13,6 @@ namespace Content.Shared.Mech.Components;
 [Access(typeof(MechSystem))]
 public sealed partial class MechComponent : Component
 {
-    /// <summary>
-    /// How much "health" the mech has left.
-    /// </summary>
-    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
-    public FixedPoint2 Integrity;
-
-    /// <summary>
-    /// The maximum amount of damage the mech can take.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public FixedPoint2 MaxIntegrity = 250;
-
     /// <summary>
     /// The current operational state of the mech.
     /// </summary>

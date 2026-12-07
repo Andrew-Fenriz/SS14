@@ -28,10 +28,7 @@ public sealed partial class ServerMechSystem : MechSystem
     [SubscribeLocalEvent]
     private void OnMapInit(EntityUid uid, MechComponent component, MapInitEvent args)
     {
-        component.Integrity = component.MaxIntegrity;
-
         Vehicle.RefreshCanRun(uid);
-        Dirty(uid, component);
     }
 
     [SubscribeLocalEvent]

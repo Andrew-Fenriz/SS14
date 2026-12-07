@@ -41,7 +41,6 @@ public abstract partial class MechSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedContainerSystem _container = default!;
-    [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
@@ -58,7 +57,7 @@ public abstract partial class MechSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMechCanMoveEvent(Entity<MechComponent> ent, ref VehicleCanRunEvent args)
     {
-        if (ent.Comp.State == MechState.Broken || ent.Comp.Integrity <= 0 || _battery.GetCharge(ent.Owner).Charge <= 0)
+        if (ent.Comp.State == MechState.Broken || _battery.GetCharge(ent.Owner).Charge <= 0)
             args.CanRun = false;
     }
 
@@ -145,8 +144,7 @@ public abstract partial class MechSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnDamageChanged(EntityUid uid, MechComponent component, DamageChangedEvent args)
     {
-        var integrity = component.MaxIntegrity - _damageable.GetTotalDamage((uid, args.Damageable));
-        SetIntegrity(uid, integrity, component);
+        UpdateUserInterface(uid, component);
     }
 
     [SubscribeLocalEvent]
