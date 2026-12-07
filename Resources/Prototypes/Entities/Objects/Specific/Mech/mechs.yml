@@ -135,6 +135,12 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
+    - trigger:
+        !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Breakage]
 
 - type: entity
   parent: BaseMech

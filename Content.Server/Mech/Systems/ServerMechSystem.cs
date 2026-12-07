@@ -79,10 +79,11 @@ public sealed partial class ServerMechSystem : MechSystem
 
     public override void BreakMech(EntityUid uid, MechComponent? component = null)
     {
-        base.BreakMech(uid, component);
+        if (!TryComp<MechComponent>(uid, out var mech) || mech.State == MechState.Broken)
+            return;
 
+        base.BreakMech(uid, mech);
         _ui.CloseUi(uid, MechUiKey.Key);
-        Vehicle.RefreshCanRun(uid);
     }
 
     #region Atmos Handling

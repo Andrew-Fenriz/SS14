@@ -11,6 +11,7 @@ using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
+using Content.Shared.Repairable;
 using Content.Shared.Storage.Components;
 using Content.Shared.Tools;
 using Content.Shared.Tools.Components;
@@ -215,9 +216,21 @@ public abstract partial class MechSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
+    private void OnBreakage(Entity<MechComponent> ent, ref BreakageEventArgs args)
+    {
+        BreakMech(ent.Owner, ent.Comp);
+    }
+
+    [SubscribeLocalEvent]
     private void OnDestruction(EntityUid uid, MechComponent component, DestructionEventArgs args)
     {
-        BreakMech(uid, component);
+        EjectMechContents(uid, component);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRepaired(Entity<MechComponent> ent, ref RepairedEvent args)
+    {
+        SetMechState(ent.Owner, ent.Comp, MechState.Operational);
     }
 
     [SubscribeLocalEvent]
