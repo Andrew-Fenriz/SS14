@@ -27,10 +27,10 @@ public sealed partial class MechComponent : Component
     public FixedPoint2 MaxIntegrity = 250;
 
     /// <summary>
-    /// Whether the mech has been destroyed and is no longer pilotable.
+    /// The current operational state of the mech.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
-    public bool Broken = false;
+    public MechState State = MechState.Operational;
 
     /// <summary>
     /// The current selected equipment of the mech.

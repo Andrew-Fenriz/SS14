@@ -27,7 +27,7 @@ public abstract partial class MechSystem
             RemoveEquipment(uid, ent, component, forced: true);
         }
 
-        component.Broken = true;
+        component.State = MechState.Broken;
         UpdateAppearance(uid, component);
     }
 
@@ -210,9 +210,9 @@ public abstract partial class MechSystem
         {
             BreakMech(uid, component);
         }
-        else if (component.Broken)
+        else if (component.State == MechState.Broken)
         {
-            component.Broken = false;
+            component.State = MechState.Operational;
             UpdateAppearance(uid, component);
         }
 

@@ -57,7 +57,7 @@ public abstract partial class MechSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnMechCanMoveEvent(Entity<MechComponent> ent, ref VehicleCanRunEvent args)
     {
-        if (ent.Comp.Broken || ent.Comp.Integrity <= 0 || _battery.GetCharge(ent.Owner).Charge <= 0)
+        if (ent.Comp.State == MechState.Broken || ent.Comp.Integrity <= 0 || _battery.GetCharge(ent.Owner).Charge <= 0)
             args.CanRun = false;
     }
 
@@ -178,7 +178,7 @@ public abstract partial class MechSystem : EntitySystem
     {
         if (!args.CanAccess ||
             !args.CanInteract ||
-            component.Broken ||
+            component.State == MechState.Broken ||
             Vehicle.HasOperator(uid))
             return;
 
@@ -301,20 +301,20 @@ public abstract partial class MechSystem : EntitySystem
             return;
 
         _appearance.SetData(uid, MechVisuals.Open, !Vehicle.HasOperator(uid), appearance);
-        _appearance.SetData(uid, MechVisuals.Broken, component.Broken, appearance);
+        _appearance.SetData(uid, MechVisuals.Broken, component.State == MechState.Broken, appearance);
     }
 
     [SubscribeLocalEvent]
     private void OnMechEntryAttempt(Entity<MechComponent> ent, ref ContainerVehicleEntryAttemptEvent args)
     {
-        if (ent.Comp.Broken)
+        if (ent.Comp.State == MechState.Broken)
             args.Cancelled = true;
     }
 
     [SubscribeLocalEvent]
     private void OnMechExitAttempt(Entity<MechComponent> ent, ref ContainerVehicleExitAttemptEvent args)
     {
-        if (ent.Comp.Broken)
+        if (ent.Comp.State == MechState.Broken)
             args.Cancelled = true;
     }
 
