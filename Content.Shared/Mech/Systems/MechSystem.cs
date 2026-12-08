@@ -231,6 +231,27 @@ public abstract partial class MechSystem : EntitySystem
         SetMechState(ent.Owner, ent.Comp, MechState.Operational);
     }
 
+    private void EjectMechContents(EntityUid uid, MechComponent component)
+    {
+        Vehicle.TryExit(uid);
+        var equipment = new List<EntityUid>(component.EquipmentContainer.ContainedEntities);
+        foreach (var ent in equipment)
+        {
+            RemoveEquipment(uid, ent, component, forced: true);
+        }
+    }
+
+    private void SetMechState(EntityUid uid, MechComponent component, MechState state)
+    {
+        if (component.State == state)
+            return;
+
+        component.State = state;
+        Dirty(uid, component);
+        UpdateAppearance(uid, component);
+        Vehicle.RefreshCanRun(uid);
+    }
+
     [SubscribeLocalEvent]
     private void OnEntityStorageDump(Entity<MechComponent> entity, ref EntityStorageIntoContainerAttemptEvent args)
     {
