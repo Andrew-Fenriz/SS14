@@ -423,6 +423,8 @@
   - type: EntityStorage
     open: True
     removedMasks: 20
+  - type: ContainerAir
+    airVolume: 200
   - type: PlaceableSurface
     isPlaceable: True
 
