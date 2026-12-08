@@ -170,9 +170,9 @@ public abstract partial class MechSystem : EntitySystem
     private void OnDestruction(EntityUid uid, MechComponent component, DestructionEventArgs args)
     {
         if (component.State != MechState.Broken)
-            SetMechState(uid, component, MechState.Broken);
-
-        EjectMechContents(uid, component);
+            BreakMech(uid, component);
+        else
+            EjectMechContents(uid, component);
     }
 
     [SubscribeLocalEvent]
