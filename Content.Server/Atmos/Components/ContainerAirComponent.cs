@@ -13,15 +13,18 @@ public sealed partial class ContainerAirComponent : Component
     /// Volume of <see cref="Air"/> when this component initializes.
     /// Set it in the prototype or before adding the component at runtime.
     /// </summary>
-    [DataField(required: true)] public float AirVolume;
+    [DataField(required: true)]
+    public float AirVolume;
 
     /// <summary>
     /// Whether this air is treated as the container's internal atmosphere.
     /// </summary>
-    [DataField] public bool Airtight = true;
+    [DataField]
+    public bool Airtight = true;
 
     /// <summary>
     /// The container's current gas mixture.
     /// </summary>
+    [DataField]
     public GasMixture Air { get; set; } = new();
 }

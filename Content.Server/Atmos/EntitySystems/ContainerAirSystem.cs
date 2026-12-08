@@ -66,8 +66,8 @@ public sealed partial class ContainerAirSystem : EntitySystem
     /// Finds the nearest airtight air store in an entity's container chain.
     /// </summary>
     /// <remarks>
-    /// The search follows actual container relationships, from the nearest container outward. A container without a
-    /// <see cref="ContainerAirComponent"/> stops the search; containers with a non-airtight air store are skipped.
+    /// The search follows actual container relationships, from the nearest container outward. Containers without an
+    /// air store and containers with a non-airtight air store are skipped.
     /// </remarks>
     /// <param name="uid">The entity whose atmosphere to find.</param>
     /// <param name="air">The nearest airtight mixture, if one is found.</param>
@@ -77,10 +77,7 @@ public sealed partial class ContainerAirSystem : EntitySystem
         foreach (var container in _containers.GetContainingContainers((uid, null)))
         {
             if (!TryComp<ContainerAirComponent>(container.Owner, out var component))
-            {
-                air = null!;
-                return false;
-            }
+                continue;
 
             if (!component.Airtight)
                 continue;
