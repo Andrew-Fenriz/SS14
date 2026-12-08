@@ -6,6 +6,8 @@
   components:
   - type: MobMover
   - type: Mech
+    brokenSound: !type:SoundPathSpecifier
+      path: /Audio/Mecha/critdestr.ogg
   - type: MechAir
   - type: Vehicle
     canAttack: true
@@ -209,6 +211,8 @@
     baseState: honker
     openState: honker-open
     brokenState: honker-broken
+    brokenSound: !type:SoundPathSpecifier
+      path: /Audio/Effects/sadtrombone.ogg
   - type: Vehicle
     transferDamageModifier:
       coefficients:
