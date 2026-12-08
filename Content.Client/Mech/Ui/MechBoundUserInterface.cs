@@ -33,7 +33,7 @@ public sealed class MechBoundUserInterface(EntityUid owner, Enum uiKey) : BoundU
             return;
         UpdateEquipmentControls(msg);
         _menu?.UpdateBatteryState(msg.Battery);
-        _menu?.UpdateMechStats(msg.HealthFraction);
+        _menu?.UpdateMechStats(msg.IntegrityFraction);
         _menu?.UpdateEquipmentView();
     }
 

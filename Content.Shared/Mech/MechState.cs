@@ -5,6 +5,6 @@ namespace Content.Shared.Mech;
 [Serializable, NetSerializable]
 public enum MechState : byte
 {
-    Operational,
+    Normal,
     Broken
 }

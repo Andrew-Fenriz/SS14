@@ -28,14 +28,14 @@ public sealed partial class MechMenu : FancyWindow
         _mech = uid;
     }
 
-    public void UpdateMechStats(float healthFraction)
+    public void UpdateMechStats(float integrityFraction)
     {
         if (!_ent.TryGetComponent<MechComponent>(_mech, out var mechComp))
             return;
 
-        healthFraction = Math.Clamp(healthFraction, 0f, 1f);
-        IntegrityDisplayBar.Value = healthFraction;
-        IntegrityDisplay.Text = Loc.GetString("mech-integrity-display", ("amount", (int) MathF.Round(healthFraction * 100)));
+        integrityFraction = Math.Clamp(integrityFraction, 0f, 1f);
+        IntegrityDisplayBar.Value = integrityFraction;
+        IntegrityDisplay.Text = Loc.GetString("mech-integrity-display", ("amount", (int) MathF.Round(integrityFraction * 100)));
         SlotDisplay.Text = Loc.GetString("mech-slot-display",
             ("amount", mechComp.MaxEquipmentAmount - mechComp.EquipmentContainer.ContainedEntities.Count));
     }

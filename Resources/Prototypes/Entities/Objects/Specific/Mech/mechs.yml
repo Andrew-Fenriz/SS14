@@ -124,15 +124,11 @@
         acts: [Destruction]
     - trigger:
         !type:DamageTrigger
-        damage: 275
+        damage: 250
       behaviors:
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-    - trigger:
-        !type:DamageTrigger
-        damage: 250
-      behaviors:
       - !type:DoActsBehavior
         acts: [Breakage]
 
