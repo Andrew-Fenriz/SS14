@@ -66,6 +66,9 @@
       occludes: true
       showEnts: false
       ents: []
+  - type: ContainerAir
+    airVolume: 70
+    airtight: true
   - type: ContainerContainer
     containers:
       DisposalHolderComponent: !type:Container
