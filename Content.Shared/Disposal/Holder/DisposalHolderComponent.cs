@@ -1,4 +1,3 @@
-using Content.Shared.Atmos;
 using Content.Shared.Damage;
 using Content.Shared.Disposal.Holder;
 using Content.Shared.Disposal.Tube;
@@ -14,7 +13,7 @@ namespace Content.Shared.Disposal.Unit;
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 [Access(new[] { typeof(DisposalTubeSystem), typeof(SharedDisposalHolderSystem) })]
-public sealed partial class DisposalHolderComponent : Component, IGasMixtureHolder
+public sealed partial class DisposalHolderComponent : Component
 {
     /// <summary>
     /// The container that holds entities being moved through the disposals system.
@@ -69,12 +68,6 @@ public sealed partial class DisposalHolderComponent : Component, IGasMixtureHold
     /// </summary>
     [DataField, AutoNetworkedField]
     public HashSet<string> Tags { get; set; } = new();
-
-    /// <summary>
-    /// The gas mixture contained in the holder.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public GasMixture Air { get; set; } = new(70);
 
     /// <summary>
     /// Sound played when the holder changes direction.
