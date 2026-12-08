@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: StructureHealthMachineMassive
+  parent: BaseStructureHealth
   id: BaseMech
   save: false
   components:
@@ -120,6 +120,8 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [Destruction]
     - trigger:
         !type:DamageTrigger
         damage: 275
