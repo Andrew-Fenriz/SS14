@@ -1,10 +1,12 @@
 using Content.Server.Atmos.Components;
-using Content.Server.Body.Systems;
 using Content.Shared.Atmos;
 using Robust.Shared.Containers;
 
 namespace Content.Server.Atmos.EntitySystems;
 
+/// <summary>
+/// Provides access to stored container air and exposes airtight mixtures to atmosphere consumers.
+/// </summary>
 public sealed partial class ContainerAirSystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _containers = default!;
@@ -22,14 +24,14 @@ public sealed partial class ContainerAirSystem : EntitySystem
     }
 
     /// <summary>
-    /// Gets the existing air mixture for an entity, if it has a <see cref="ContainerAirComponent"/>.
+    /// Gets an entity's stored air mixture.
     /// </summary>
     /// <remarks>
-    /// This doesn't create or reset a mixture. The returned mixture is the live store, so callers can work with it directly.
+    /// Returns the live mixture; it doesn't create or reset one.
     /// </remarks>
-    /// <param name="uid">The entity whose air store to look up.</param>
-    /// <param name="air">The stored mixture when one exists.</param>
-    /// <returns><see langword="true"/> when the entity has air; otherwise, <see langword="false"/>.</returns>
+    /// <param name="uid">The entity to check.</param>
+    /// <param name="air">The mixture, if the entity has one.</param>
+    /// <returns>True if the entity has a container air store; otherwise, false.</returns>
     public bool TryGetAir(EntityUid uid, out GasMixture air)
     {
         if (!TryComp<ContainerAirComponent>(uid, out var component))
@@ -43,11 +45,11 @@ public sealed partial class ContainerAirSystem : EntitySystem
     }
 
     /// <summary>
-    /// Gets the existing air mixture for an entity if its air store is airtight.
+    /// Gets an entity's stored air mixture if its air store is airtight.
     /// </summary>
-    /// <param name="uid">The entity whose airtight air store to look up.</param>
-    /// <param name="air">The stored mixture when an airtight store exists.</param>
-    /// <returns><see langword="true"/> when the entity has an airtight air store; otherwise, <see langword="false"/>.</returns>
+    /// <param name="uid">The entity to check.</param>
+    /// <param name="air">The mixture, if the entity has an airtight air store.</param>
+    /// <returns>True if the entity has an airtight air store; otherwise, false.</returns>
     public bool TryGetAirtightAir(EntityUid uid, out GasMixture air)
     {
         if (!TryComp<ContainerAirComponent>(uid, out var component) || !component.Airtight)
@@ -61,16 +63,15 @@ public sealed partial class ContainerAirSystem : EntitySystem
     }
 
     /// <summary>
-    /// Finds the nearest airtight air store in the chain of containers holding an entity.
+    /// Finds the nearest airtight air store in an entity's container chain.
     /// </summary>
     /// <remarks>
-    /// Only actual container relationships are followed. A containing entity without a <see cref="ContainerAirComponent"/>
-    /// is treated as an unknown boundary, so the search stops there rather than crossing a potentially sealed container.
-    /// Containers with an air store explicitly marked as non-airtight are skipped.
+    /// The search follows actual container relationships, from the nearest container outward. A container without a
+    /// <see cref="ContainerAirComponent"/> stops the search; containers with a non-airtight air store are skipped.
     /// </remarks>
-    /// <param name="uid">The contained entity whose atmosphere to find.</param>
-    /// <param name="air">The nearest available mixture when one exists.</param>
-    /// <returns><see langword="true"/> when an airtight container air store is found; otherwise, <see langword="false"/>.</returns>
+    /// <param name="uid">The entity whose atmosphere to find.</param>
+    /// <param name="air">The nearest airtight mixture, if one is found.</param>
+    /// <returns>True if an airtight air store is found; otherwise, false.</returns>
     public bool TryGetAirFor(EntityUid uid, out GasMixture air)
     {
         foreach (var container in _containers.GetContainingContainers((uid, null)))
@@ -90,26 +91,6 @@ public sealed partial class ContainerAirSystem : EntitySystem
 
         air = null!;
         return false;
-    }
-
-    [SubscribeLocalEvent]
-    private void OnInhaleLocation(Entity<TransformComponent> ent, ref InhaleLocationEvent args)
-    {
-        if (args.Gas != null)
-            return;
-
-        if (TryGetAirFor(ent.Owner, out var air))
-            args.Gas = air;
-    }
-
-    [SubscribeLocalEvent]
-    private void OnExhaleLocation(Entity<TransformComponent> ent, ref ExhaleLocationEvent args)
-    {
-        if (args.Gas != null)
-            return;
-
-        if (TryGetAirFor(ent.Owner, out var air))
-            args.Gas = air;
     }
 
     [SubscribeLocalEvent]
