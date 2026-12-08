@@ -1,5 +1,4 @@
 using Content.Server.Body.Systems;
-using Content.Server.Medical.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Medical.Cryogenics;
 
@@ -7,39 +6,33 @@ namespace Content.Server.Medical
 {
     public sealed partial class CryoPodSystem
     {
-        public override void InitializeInsideCryoPod()
-        {
-            base.InitializeInsideCryoPod();
-            // Atmos overrides
-            SubscribeLocalEvent<InsideCryoPodComponent, InhaleLocationEvent>(OnInhaleLocation);
-            SubscribeLocalEvent<InsideCryoPodComponent, ExhaleLocationEvent>(OnExhaleLocation);
-            SubscribeLocalEvent<InsideCryoPodComponent, AtmosExposedGetAirEvent>(OnGetAir);
-        }
-
         #region Atmos handlers
 
+        [SubscribeLocalEvent]
         private void OnGetAir(EntityUid uid, InsideCryoPodComponent component, ref AtmosExposedGetAirEvent args)
         {
-            if (TryComp<CryoPodAirComponent>(Transform(uid).ParentUid, out var cryoPodAir))
+            if (_containerAir.TryGetAir(Transform(uid).ParentUid, out var air))
             {
-                args.Gas = cryoPodAir.Air;
+                args.Gas = air;
                 args.Handled = true;
             }
         }
 
+        [SubscribeLocalEvent]
         private void OnInhaleLocation(EntityUid uid, InsideCryoPodComponent component, InhaleLocationEvent args)
         {
-            if (TryComp<CryoPodAirComponent>(Transform(uid).ParentUid, out var cryoPodAir))
+            if (_containerAir.TryGetAir(Transform(uid).ParentUid, out var air))
             {
-                args.Gas = cryoPodAir.Air;
+                args.Gas = air;
             }
         }
 
+        [SubscribeLocalEvent]
         private void OnExhaleLocation(EntityUid uid, InsideCryoPodComponent component, ExhaleLocationEvent args)
         {
-            if (TryComp<CryoPodAirComponent>(Transform(uid).ParentUid, out var cryoPodAir))
+            if (_containerAir.TryGetAir(Transform(uid).ParentUid, out var air))
             {
-                args.Gas = cryoPodAir.Air;
+                args.Gas = air;
             }
         }
 
