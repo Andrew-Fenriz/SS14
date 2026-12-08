@@ -6,7 +6,9 @@
   components:
   - type: MobMover
   - type: Mech
-  - type: MechAir
+  - type: ContainerAir
+    airVolume: 70
+    airtight: false
   - type: Vehicle
     canAttack: true
   - type: ContainerVehicle
@@ -243,10 +245,11 @@
     openState: hamtr-open
     brokenState: hamtr-broken
     maxEquipmentAmount: 2
-    airtight: true
     equipmentWhitelist:
       tags:
       - SmallMech
+  - type: ContainerAir
+    airtight: true
   - type: Vehicle
     requiresHands: false
     transferDamageModifier:
@@ -316,6 +319,7 @@
     openState: vim-open
     brokenState: vim-broken
     maxEquipmentAmount: 0
+  - type: ContainerAir
     airtight: true
   - type: Vehicle
     requiresHands: false

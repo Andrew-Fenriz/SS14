@@ -43,6 +43,24 @@ public sealed partial class ContainerAirSystem : EntitySystem
     }
 
     /// <summary>
+    /// Gets the existing air mixture for an entity if its air store is airtight.
+    /// </summary>
+    /// <param name="uid">The entity whose airtight air store to look up.</param>
+    /// <param name="air">The stored mixture when an airtight store exists.</param>
+    /// <returns><see langword="true"/> when the entity has an airtight air store; otherwise, <see langword="false"/>.</returns>
+    public bool TryGetAirtightAir(EntityUid uid, out GasMixture air)
+    {
+        if (!TryComp<ContainerAirComponent>(uid, out var component) || !component.Airtight)
+        {
+            air = null!;
+            return false;
+        }
+
+        air = component.Air;
+        return true;
+    }
+
+    /// <summary>
     /// Finds the nearest airtight air store in the chain of containers holding an entity.
     /// </summary>
     /// <remarks>
