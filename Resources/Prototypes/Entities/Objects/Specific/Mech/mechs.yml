@@ -13,7 +13,7 @@
     drawdepth: Mobs
     noRot: true
     layers:
-    - map: [ "enum.MechVisualLayers.Base" ]
+    - map: ["enum.MechVisualLayers.Base"]
       state: base
   - type: MechAir
   - type: Vehicle
@@ -130,18 +130,15 @@
         sound:
           collection: MetalBreak
       - !type:DoActsBehavior
-        acts: [ Destruction ]
+        acts: [Destruction]
     - trigger: !type:DamageTrigger
-        damage: 275
+        damage: 250
       behaviors:
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-    - trigger: !type:DamageTrigger
-        damage: 250
-      behaviors:
       - !type:DoActsBehavior
-        acts: [ Breakage ]
+        acts: [Breakage]
 
 - type: entity
   parent: BaseMech

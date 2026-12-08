@@ -228,7 +228,7 @@ public abstract partial class MechSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnRepaired(Entity<MechComponent> ent, ref RepairedEvent args)
     {
-        SetMechState(ent.Owner, ent.Comp, MechState.Operational);
+        SetMechState(ent.Owner, ent.Comp, MechState.Normal);
     }
 
     private void EjectMechContents(EntityUid uid, MechComponent component)

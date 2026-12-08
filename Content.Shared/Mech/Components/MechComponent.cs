@@ -14,10 +14,10 @@ namespace Content.Shared.Mech.Components;
 public sealed partial class MechComponent : Component
 {
     /// <summary>
-    /// The current operational state of the mech.
+    /// The current state of the mech.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
-    public MechState State = MechState.Operational;
+    public MechState State = MechState.Normal;
 
     /// <summary>
     /// The current selected equipment of the mech.
