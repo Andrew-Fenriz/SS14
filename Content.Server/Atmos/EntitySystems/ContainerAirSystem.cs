@@ -1,4 +1,5 @@
 using Content.Server.Atmos.Components;
+using Content.Server.Body.Systems;
 using Content.Shared.Atmos;
 using Robust.Shared.Containers;
 
@@ -71,5 +72,44 @@ public sealed partial class ContainerAirSystem : EntitySystem
 
         air = null!;
         return false;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnInhaleLocation(Entity<TransformComponent> ent, ref InhaleLocationEvent args)
+    {
+        if (args.Gas != null)
+            return;
+
+        if (TryGetAirFor(ent.Owner, out var air))
+            args.Gas = air;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnExhaleLocation(Entity<TransformComponent> ent, ref ExhaleLocationEvent args)
+    {
+        if (args.Gas != null)
+            return;
+
+        if (TryGetAirFor(ent.Owner, out var air))
+            args.Gas = air;
+    }
+
+    [SubscribeLocalEvent]
+    private void OnGetAir(Entity<TransformComponent> ent, ref AtmosExposedGetAirEvent args)
+    {
+        if (args.Handled || !TryGetAirFor(ent.Owner, out var air))
+            return;
+
+        args.Gas = air;
+        args.Handled = true;
+    }
+
+    [SubscribeLocalEvent]
+    private static void OnGetFilterAir(Entity<ContainerAirComponent> ent, ref GetFilterAirEvent args)
+    {
+        if (args.Air != null || !ent.Comp.Airtight)
+            return;
+
+        args.Air = ent.Comp.Air;
     }
 }
