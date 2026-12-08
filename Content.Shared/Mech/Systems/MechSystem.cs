@@ -89,9 +89,9 @@ public abstract partial class MechSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnDamageChanged(EntityUid uid, MechComponent component, DamageChangedEvent args)
+    private void OnDamageChanged(Entity<MechComponent> ent, ref DamageChangedEvent args)
     {
-        UpdateUserInterface(uid, component);
+        UpdateUserInterface(ent.Owner, ent.Comp);
     }
 
     [SubscribeLocalEvent]
@@ -167,12 +167,12 @@ public abstract partial class MechSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnDestruction(EntityUid uid, MechComponent component, DestructionEventArgs args)
+    private void OnDestruction(Entity<MechComponent> ent, ref DestructionEventArgs args)
     {
-        if (component.State != MechState.Broken)
-            BreakMech(uid, component);
+        if (ent.Comp.State != MechState.Broken)
+            BreakMech(ent.Owner, ent.Comp);
         else
-            EjectMechContents(uid, component);
+            EjectMechContents(ent.Owner, ent.Comp);
     }
 
     [SubscribeLocalEvent]
