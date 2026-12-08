@@ -4,7 +4,7 @@ using Content.Shared.Atmos;
 namespace Content.Server.Atmos.Components;
 
 /// <summary>
-/// Stores a container's air mixture. <see cref="Airtight"/> controls whether it is exposed as an internal atmosphere.
+/// Stores a container's air mixture.
 /// </summary>
 [RegisterComponent, Access(typeof(ContainerAirSystem))]
 public sealed partial class ContainerAirComponent : Component
@@ -17,14 +17,11 @@ public sealed partial class ContainerAirComponent : Component
     public float AirVolume;
 
     /// <summary>
-    /// Whether this air is treated as the container's internal atmosphere.
+    /// Whether this mixture is exposed as the container's internal atmosphere.
     /// </summary>
     [DataField]
     public bool Airtight = true;
 
-    /// <summary>
-    /// The container's current gas mixture.
-    /// </summary>
     [DataField]
     public GasMixture Air { get; set; } = new();
 }

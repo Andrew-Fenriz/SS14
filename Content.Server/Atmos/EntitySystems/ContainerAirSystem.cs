@@ -5,7 +5,7 @@ using Robust.Shared.Containers;
 namespace Content.Server.Atmos.EntitySystems;
 
 /// <summary>
-/// Provides access to stored container air and exposes airtight mixtures to atmosphere consumers.
+/// Provides access to container air and exposes airtight mixtures to atmosphere consumers.
 /// </summary>
 public sealed partial class ContainerAirSystem : EntitySystem
 {
@@ -24,14 +24,10 @@ public sealed partial class ContainerAirSystem : EntitySystem
     }
 
     /// <summary>
-    /// Gets an entity's stored air mixture.
+    /// Gets an entity's stored mixture without creating or resetting it.
     /// </summary>
-    /// <remarks>
-    /// Returns the live mixture; it doesn't create or reset one.
-    /// </remarks>
     /// <param name="uid">The entity to check.</param>
     /// <param name="air">The mixture, if the entity has one.</param>
-    /// <returns>True if the entity has a container air store; otherwise, false.</returns>
     public bool TryGetAir(EntityUid uid, out GasMixture air)
     {
         if (!TryComp<ContainerAirComponent>(uid, out var component))
@@ -49,7 +45,6 @@ public sealed partial class ContainerAirSystem : EntitySystem
     /// </summary>
     /// <param name="uid">The entity to check.</param>
     /// <param name="air">The mixture, if the entity has an airtight air store.</param>
-    /// <returns>True if the entity has an airtight air store; otherwise, false.</returns>
     public bool TryGetAirtightAir(EntityUid uid, out GasMixture air)
     {
         if (!TryComp<ContainerAirComponent>(uid, out var component) || !component.Airtight)
@@ -63,15 +58,10 @@ public sealed partial class ContainerAirSystem : EntitySystem
     }
 
     /// <summary>
-    /// Finds the nearest airtight air store in an entity's container chain.
+    /// Gets the nearest airtight mixture in an entity's container chain.
     /// </summary>
-    /// <remarks>
-    /// The search follows actual container relationships, from the nearest container outward. Containers without an
-    /// air store and containers with a non-airtight air store are skipped.
-    /// </remarks>
     /// <param name="uid">The entity whose atmosphere to find.</param>
     /// <param name="air">The nearest airtight mixture, if one is found.</param>
-    /// <returns>True if an airtight air store is found; otherwise, false.</returns>
     public bool TryGetAirFor(EntityUid uid, out GasMixture air)
     {
         foreach (var container in _containers.GetContainingContainers((uid, null)))
