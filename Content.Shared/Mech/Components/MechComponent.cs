@@ -16,7 +16,7 @@ public sealed partial class MechComponent : Component
     /// <summary>
     /// The current state of the mech.
     /// </summary>
-    [ViewVariables(VVAccess.ReadWrite), AutoNetworkedField]
+    [ViewVariables, AutoNetworkedField]
     public MechState State = MechState.Normal;
 
     /// <summary>

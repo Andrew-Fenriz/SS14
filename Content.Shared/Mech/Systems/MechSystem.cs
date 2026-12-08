@@ -179,6 +179,7 @@ public abstract partial class MechSystem : EntitySystem
     private void EjectMechContents(EntityUid uid, MechComponent component)
     {
         Vehicle.TryExit(uid);
+        RemoveBattery(uid);
         var equipment = new List<EntityUid>(component.EquipmentContainer.ContainedEntities);
         foreach (var ent in equipment)
         {

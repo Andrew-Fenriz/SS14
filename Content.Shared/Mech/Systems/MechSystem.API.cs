@@ -9,7 +9,7 @@ namespace Content.Shared.Mech.Systems;
 public abstract partial class MechSystem
 {
     /// <summary>
-    /// Breaks the mech, removing the user and ejecting its equipment.
+    /// Breaks the mech, removing the user and ejecting its equipment and battery.
     /// </summary>
     /// <param name="uid">The mech itself.</param>
     /// <param name="component"></param>
