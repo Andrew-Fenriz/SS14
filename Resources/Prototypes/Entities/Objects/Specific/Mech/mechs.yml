@@ -6,6 +6,8 @@
   components:
   - type: MobMover
   - type: Mech
+    brokenSound: !type:SoundPathSpecifier
+      path: /Audio/Mecha/critdestr.ogg
     baseState: base
     openState: open
     brokenState: broken
@@ -199,6 +201,9 @@
       collection: FootstepClown
       params:
         variation: 0.17
+  - type: Mech
+    brokenSound: !type:SoundPathSpecifier
+      path: /Audio/Effects/sadtrombone.ogg
   - type: Vehicle
     transferDamageModifier:
       coefficients:

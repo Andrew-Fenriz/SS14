@@ -22,6 +22,7 @@ using Content.Shared.Vehicle.Systems;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Whitelist;
+using Robust.Shared.Audio.Systems;
 using Content.Shared.Wires;
 using Robust.Shared.Collections;
 using Robust.Shared.Containers;
@@ -45,6 +46,7 @@ public abstract partial class MechSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
     [Dependency] private SharedBatterySystem _battery = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private PowerCellSystem _powerCell = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -222,6 +224,9 @@ public abstract partial class MechSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnDestruction(EntityUid uid, MechComponent component, DestructionEventArgs args)
     {
+        if (component.State != MechState.Broken)
+            SetMechState(uid, component, MechState.Broken);
+
         EjectMechContents(uid, component);
     }
 
@@ -248,6 +253,9 @@ public abstract partial class MechSystem : EntitySystem
             return;
 
         component.State = state;
+        if (state == MechState.Broken && component.BrokenSound is { } sound)
+            _audio.PlayPredicted(sound, uid, uid);
+
         Dirty(uid, component);
         UpdateAppearance(uid, component);
         Vehicle.RefreshCanRun(uid);

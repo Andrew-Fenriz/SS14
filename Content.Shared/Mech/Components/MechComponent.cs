@@ -1,5 +1,6 @@
 using Content.Shared.Mech.Systems;
 using Content.Shared.Whitelist;
+using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 
@@ -18,6 +19,12 @@ public sealed partial class MechComponent : Component
     /// </summary>
     [ViewVariables, AutoNetworkedField]
     public MechState State = MechState.Normal;
+
+    /// <summary>
+    /// The sound to play when the mech breaks.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? BrokenSound;
 
     /// <summary>
     /// The current selected equipment of the mech.
