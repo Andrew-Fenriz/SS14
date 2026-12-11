@@ -44,7 +44,7 @@ public sealed partial class MechMenu : FancyWindow
     {
         if (battery.MaxCharge > 0f)
         {
-            var energyPercent = battery.Charge / battery.MaxCharge;
+            var energyPercent = Math.Clamp(battery.Charge / battery.MaxCharge, 0f, 1f);
             EnergyDisplayBar.Value = energyPercent;
             EnergyDisplay.Text = Loc.GetString("mech-energy-display", ("amount", (int) MathF.Round(energyPercent * 100)));
         }

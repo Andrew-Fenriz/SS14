@@ -100,7 +100,7 @@ public sealed class MechBoundUiState : BoundUserInterfaceState
 {
     public Dictionary<NetEntity, BoundUserInterfaceState> EquipmentStates = new();
     public MechBatteryUiState Battery;
-    public float IntegrityFraction;
+    public float Damage;
 }
 
 [Serializable, NetSerializable]

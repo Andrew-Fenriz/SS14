@@ -80,7 +80,7 @@ public sealed partial class ServerMechSystem : MechSystem
         {
             EquipmentStates = ev.States,
             Battery = new MechBatteryUiState(batteryCharge, batteryMaxCharge),
-            IntegrityFraction = integrityFraction
+            Damage = integrityFraction
         };
 
         _ui.SetUiState(uid, MechUiKey.Key, state);
