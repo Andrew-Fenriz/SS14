@@ -8,6 +8,7 @@ using Content.Shared.Mech;
 using Content.Shared.Mech.Components;
 using Content.Shared.Mech.Systems;
 using Content.Shared.Power.EntitySystems;
+using Content.Shared.Repairable;
 using Robust.Server.GameObjects;
 
 namespace Content.Server.Mech.Systems;
@@ -93,6 +94,15 @@ public sealed partial class ServerMechSystem : MechSystem
 
         base.BreakMech(uid, component);
         _ui.CloseUi(uid, MechUiKey.Key);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRepaired(Entity<MechComponent> ent, ref RepairedEvent args)
+    {
+        if (TryComp<DestructibleComponent>(ent.Owner, out var destructible) && destructible.IsBroken)
+            return;
+
+        SetMechState(ent.Owner, ent.Comp, MechState.Normal);
     }
 
     [SubscribeLocalEvent]

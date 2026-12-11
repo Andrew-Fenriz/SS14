@@ -11,7 +11,6 @@ using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
-using Content.Shared.Repairable;
 using Content.Shared.Storage.Components;
 using Content.Shared.Tools;
 using Content.Shared.Tools.Components;
@@ -230,12 +229,6 @@ public abstract partial class MechSystem : EntitySystem
             EjectMechContents(ent.Owner, ent.Comp);
     }
 
-    [SubscribeLocalEvent]
-    private void OnRepaired(Entity<MechComponent> ent, ref RepairedEvent args)
-    {
-        SetMechState(ent.Owner, ent.Comp, MechState.Normal);
-    }
-
     private void EjectMechContents(EntityUid uid, MechComponent component)
     {
         Vehicle.TryExit(uid);
@@ -247,7 +240,7 @@ public abstract partial class MechSystem : EntitySystem
         }
     }
 
-    private void SetMechState(EntityUid uid, MechComponent component, MechState state)
+    protected void SetMechState(EntityUid uid, MechComponent component, MechState state)
     {
         if (component.State == state)
             return;
