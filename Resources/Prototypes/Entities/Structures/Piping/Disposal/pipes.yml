@@ -69,6 +69,8 @@
   - type: ContainerAir
     airVolume: 70
     airtight: true
+    air:
+      volume: 70
   - type: ContainerContainer
     containers:
       DisposalHolderComponent: !type:Container
