@@ -68,20 +68,20 @@ public sealed partial class ServerMechSystem : MechSystem
         }
 
         var (batteryCharge, batteryMaxCharge) = _battery.GetCharge(uid);
-        var integrityFraction = 1f;
+        var integrity = 1f;
         if (TryComp<DamageableComponent>(uid, out var damageable) &&
             _destructible.TryGetDestroyedAt(uid, out var breakThreshold) &&
             breakThreshold is { } threshold &&
             threshold > FixedPoint2.Zero)
         {
-            integrityFraction = Math.Clamp(1f - (_damageable.GetTotalDamage((uid, damageable)) / threshold).Float(), 0f, 1f);
+            integrity = Math.Clamp(1f - (_damageable.GetTotalDamage((uid, damageable)) / threshold).Float(), 0f, 1f);
         }
 
         var state = new MechBoundUiState
         {
             EquipmentStates = ev.States,
             Battery = new MechBatteryUiState(batteryCharge, batteryMaxCharge),
-            Damage = integrityFraction
+            Integrity = integrity
         };
 
         _ui.SetUiState(uid, MechUiKey.Key, state);
@@ -89,7 +89,7 @@ public sealed partial class ServerMechSystem : MechSystem
 
     public override void BreakMech(EntityUid uid, MechComponent? component = null)
     {
-        if (!Resolve(uid, ref component) || component.State == MechState.Broken)
+        if (!Resolve(uid, ref component))
             return;
 
         base.BreakMech(uid, component);
