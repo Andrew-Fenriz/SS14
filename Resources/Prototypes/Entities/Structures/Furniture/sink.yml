@@ -106,7 +106,7 @@
 #Stemless Sink
 - type: entity
   parent: SinkEmpty
-  id: SinkStemless
+  id: SinkStemlessEmpty
   name: sink
   components:
   - type: Sprite
@@ -118,8 +118,8 @@
         visible: false
 
 - type: entity
-  parent: SinkStemless
-  id: SinkStemlessWater
+  parent: SinkStemlessEmpty
+  id: SinkStemless
   suffix: Water
   components:
   - type: Solution
