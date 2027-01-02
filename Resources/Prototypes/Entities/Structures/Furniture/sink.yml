@@ -1,4 +1,3 @@
-# Sink
 - type: entity
   abstract: true
   parent: [ SolutionTank, SolutionHuge, StructureHealthFurnitureStrong ]
@@ -55,6 +54,7 @@
     sound:
       path: /Audio/Ambience/Objects/drain.ogg
 
+# Sink
 - type: entity
   parent: BaseSink
   id: SinkEmpty
