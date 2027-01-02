@@ -1,3 +1,4 @@
+# Sink
 - type: entity
   parent: [ SolutionTank, SolutionHuge, StructureHealthFurnitureStrong ]
   id: SinkEmpty
@@ -72,10 +73,12 @@
       - ReagentId: Water
         Quantity: 480
 
+# Wide Sink
 - type: entity
-  parent: Sink
-  id: SinkWide
+  parent: SinkEmpty
+  id: SinkWideEmpty
   name: wide sink
+  suffix: Empty
   components:
   - type: Sprite
     sprite: Structures/Furniture/sink.rsi
@@ -89,8 +92,18 @@
     fillBaseName: sink_wide-fill-
     solutionName: drainBuffer
 
-#Stemless Sink
+- type: entity
+  parent: SinkWideEmpty
+  id: SinkWide
+  suffix: Water
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 480
 
+#Stemless Sink
 - type: entity
   parent: SinkEmpty
   id: SinkStemless
@@ -107,7 +120,6 @@
 - type: entity
   parent: SinkStemless
   id: SinkStemlessWater
-  name: sink
   suffix: Water
   components:
   - type: Solution
