@@ -1,22 +1,15 @@
 # Sink
 - type: entity
+  abstract: true
   parent: [ SolutionTank, SolutionHuge, StructureHealthFurnitureStrong ]
-  id: SinkEmpty
+  id: BaseSink
   name: sink
-  suffix: Empty
   description: The faucets have been tightened to the maximum possible torque but are still known to drip.
   placement:
     mode: SnapgridCenter
   components:
   - type: Clickable
   - type: InteractionOutline
-  - type: Sprite
-    sprite: Structures/Furniture/sink.rsi
-    layers:
-    - state: sink_stem
-    - map: [ "enum.SolutionContainerLayers.Fill" ]
-      state: sink-fill-1
-      visible: false
   - type: Appearance
   - type: SolutionContainerVisuals
     maxFillLevels: 1
@@ -63,6 +56,19 @@
       path: /Audio/Ambience/Objects/drain.ogg
 
 - type: entity
+  parent: BaseSink
+  id: SinkEmpty
+  suffix: Empty
+  components:
+  - type: Sprite
+    sprite: Structures/Furniture/sink.rsi
+    layers:
+    - state: sink_stem
+    - map: [ "enum.SolutionContainerLayers.Fill" ]
+      state: sink-fill-1
+      visible: false
+
+- type: entity
   parent: SinkEmpty
   id: Sink
   suffix: Water
@@ -75,7 +81,7 @@
 
 # Wide Sink
 - type: entity
-  parent: SinkEmpty
+  parent: BaseSink
   id: SinkWideEmpty
   name: wide sink
   suffix: Empty
@@ -105,9 +111,8 @@
 
 #Stemless Sink
 - type: entity
-  parent: SinkEmpty
+  parent: BaseSink
   id: SinkStemlessEmpty
-  name: sink
   components:
   - type: Sprite
     sprite: Structures/Furniture/sink.rsi
