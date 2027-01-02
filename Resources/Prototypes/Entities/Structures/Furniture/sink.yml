@@ -109,7 +109,7 @@
       - ReagentId: Water
         Quantity: 480
 
-#Stemless Sink
+# Stemless Sink
 - type: entity
   parent: BaseSink
   id: SinkStemlessEmpty
